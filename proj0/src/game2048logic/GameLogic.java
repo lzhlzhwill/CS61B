@@ -20,6 +20,19 @@ public class GameLogic {
      */
     public static int moveTileUpAsFarAsPossible(int[][] board, int r, int c, int minR) {
         // TODO: Fill this in in tasks 2, 3, 4
+        int temp=board[r][c];
+        for(int i=r;i>minR;i--){
+            if(i-1>=0&&board[i-1][c]==0){
+                board[i-1][c]=temp;
+                board[i][c]=0;
+            }
+            else if (i-1>=0&&board[i-1][c]==board[i][c]) {
+                board[i-1][c]=2*board[i][c];
+                board[i][c]=0;
+                return i;
+            }
+            else break;
+        }
         return 0;
     }
 
@@ -32,6 +45,14 @@ public class GameLogic {
      */
     public static void tiltColumn(int[][] board, int c) {
         // TODO: fill this in in task 5
+        int minR=0;
+        for(int i=1;i<4;i++){
+            if(board[i][c]==0)
+                continue;
+            if(board[i][c]!=0) {
+                minR=moveTileUpAsFarAsPossible(board,i,c,minR);
+            }
+        }
         return;
     }
 
@@ -42,6 +63,9 @@ public class GameLogic {
      */
     public static void tiltUp(int[][] board) {
         // TODO: fill this in in task 6
+        for(int i=0;i<4;i++){
+            tiltColumn(board,i);
+        }
         return;
     }
 
@@ -55,12 +79,24 @@ public class GameLogic {
     public static void tilt(int[][] board, Side side) {
         // TODO: fill this in in task 7
         if (side == Side.EAST) {
+            rotateLeft(board);
+            tiltUp(board);
+            rotateRight(board);
             return;
         } else if (side == Side.WEST) {
+            rotateRight(board);
+            tiltUp(board);
+            rotateLeft(board);
             return;
         } else if (side == Side.SOUTH) {
+            rotateRight(board);
+            rotateRight(board);
+            tiltUp(board);
+            rotateLeft(board);
+            rotateLeft(board);
             return;
         } else {
+            tiltUp(board);
             return;
         }
     }
